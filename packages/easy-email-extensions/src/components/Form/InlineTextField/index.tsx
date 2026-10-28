@@ -22,9 +22,8 @@ export function InlineText({ idx, onChange, children }: InlineTextProps) {
     const onPaste = (e: ClipboardEvent) => {
       if (!(e.target instanceof Element) || !e.target.getAttribute('contenteditable')) return;
       e.preventDefault();
-      const html = e.clipboardData?.getData('text/html') || e.clipboardData?.getData('text/plain') || '';
-      const sanitizedHtml = DOMPurify.sanitize(html);
-      document.execCommand('insertHTML', false, sanitizedHtml);
+      const text = e.clipboardData?.getData('text/plain') || '';
+      document.execCommand('insertHTML', false, DOMPurify.sanitize(text));
       const contentEditableType = e.target.getAttribute(DATA_CONTENT_EDITABLE_TYPE);
 
       if (contentEditableType === ContentEditableType.RichText) {
