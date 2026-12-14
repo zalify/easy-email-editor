@@ -1,4 +1,4 @@
-# Easy email
+# Easy Email Editor
 
 <br>
 <p align="center">
